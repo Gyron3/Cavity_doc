@@ -62,8 +62,8 @@
 
         % labels
         \node[lbl,above left] at (-2.2,1.9) {$E$};
-        \node[lbl,above]      at (2.2,1.9) {$Er$};
-        \node[lbl,below]      at (1.2,-2.2) {$Et$};
+        \node[lbl,above]      at (2.2,1.9) {$E r$};
+        \node[lbl,below]      at (1.2,-2.2) {$E t$};
 
         \node[lbl,left] at (-2.1,0.3) {$r,t$};
         \node[lbl,left] at (-2.1,-0.3) {$r',t'$};
@@ -82,9 +82,9 @@
         \draw[beam] (1.2,-2.2) -- (0,0);   % Et coming in
 
         % labels
-        \node[lbl,above]      at (-2.2,1.9) {$E$};
-        \node[lbl,above]      at (2.2,1.9) {$Er$};
-        \node[lbl,below]      at (1.2,-2.2) {$Et$};
+        \node[lbl,above]      at (-2.2,1.9) {$E^*$};
+        \node[lbl,above]      at (2.2,1.9) {$(E r)^*$};
+        \node[lbl,below]      at (1.2,-2.2) {$(E t)^*$};
 
         \node[below=18pt] at (0,-2.35) {Time-reversed};
         \end{scope}
@@ -97,23 +97,23 @@
         % main reflected/transmitted as in panel 1
         \draw[beam] (2.2,1.9) -- (0,0);
         \draw[beam] (1.2,-2.2) -- (0,0);
-        \node[lbl,above] at (2.2,1.9) {$Er$};
-        \node[lbl,below] at (1.2,-2.2) {$Et$};
+        \node[lbl,above] at (2.2,1.9) {$(E r)^*$};
+        \node[lbl,below] at (1.7,-2.2) {$(E t)^*$};
 
         % extra beams (slightly offset, double-like)
         % upper-left pair: Err and Ett'
         \draw[beam] (0,0) -- (-2.05,2.05);
         \draw[beam] ($(0,0)+(0.10,0)$) -- ($(-2.05,2.05)+(0.10,0)$);
-        \node[lbl,above left] at (-0.5,1.55) {$Err$};
-        \node[lbl,left]       at (-1.30,0.95) {$Ett'$};
+        \node[lbl,above left] at (-0.5,1.9) {$(E r)^* r$};
+        \node[lbl,left]       at (-1.30,0.95) {$(E t)^* t'$};
 
         % \node[lbl,above] at (-0.55,2.05) {must sum to $E$};
 
         % lower-left pair: Ert and Etr'
         \draw[beam] (0,0) -- (-0.90,-2.35);
         \draw[beam] ($(0,0)+(0.12,0)$) -- ($(-0.90,-2.35)+(0.12,0)$);
-        \node[lbl,below left] at (-0.95,-1.65) {$Ert$};
-        \node[lbl,below]      at (-0.1,-2) {$Etr'$};
+        \node[lbl,below left] at (-0.95,-1.4) {$(E r)^* t$};
+        \node[lbl,below]      at (-0.1,-2.2) {$(E t)^* r'$};
 
         % \node[lbl,below] at (-0.70,-2.05) {must sum to $0$};
         % \node[below=18pt,align=center,text width=3.6cm] at (0,-2.35) {Time-reversed\\(incl.\ all beams)};
@@ -127,38 +127,38 @@
 \end{figure}
 
 The first question we need to answer before moving on to calculating reflected, transmitted and intracavity fields, is the following. If light is shined to an interface from one side and the interface has reflected coefficient $r$ and transmitted coefficient $t$, what would be the reflected and transmitted coefficients $r'$ and $t'$ if the light is shined from another side? This elegant derivation \cite{Nagourney2014} of the relation between the field transmission and reflection
-coefficients was made by G. G. Stokes. He assumed that there was no dissipation at the interface and therefore the process obeyed time-reversal invariance. The three waves are shown on the left in the figure \ref{fig:time_reversal}. The time-reversed case appears in the center plot. When we reverse time, we need to include three additional waves: the reflection from the bottom wave, and the transmission of both the bottom and top waves. All of the waves are shown in the plot on the right. In order for the right-hand plot to be equivalent to the time-reversed center plot, the two waves in the upper left must sum to E and the two waves in the lower left must
+coefficients was made by G. G. Stokes. He assumed that there was no dissipation at the interface and therefore the process obeyed time-reversal invariance. The three waves are shown on the left in the figure \ref{fig:time_reversal}. The time-reversed case appears in the center plot. When we reverse time, we need to include three additional waves: the reflection from the bottom wave, and the transmission of both the bottom and top waves. All of the waves are shown in the plot on the right. In order for the right-hand plot to be equivalent to the time-reversed center plot, the two waves in the upper left must sum to $E^*$ and the two waves in the lower left must
 sum to zero. Thus,
 \begin{align}
-E &= E t t' + E r r \\
-0 &= E r t + E r' t
+E^* &= E^* t^* t' + E^* r^* r \\
+0 &= E^* r^* t + E^* t^* r'
 \end{align}
-from which we conclude that
+from which we conclude that for $t \neq 0$
 \begin{align}
-t' &= \frac{1 - r^2}{t} \label{eq:t_prime_0}\\
-r' &= - r \label{eq:r_prime_0}
+t' &= \frac{1 - |r|^2}{t^*} \label{eq:t_prime_0}\\
+r' &= - r^* \frac{t}{t^*} \label{eq:r_prime_0}
 \end{align}
-Here we assume that $r,r',t,t' \in \mathbb{C}$. The fact, that we assumed no dissipation should mean, that
+Here we assume that $r,r',t,t' \in \mathbb{C}$. For power-normalized amplitudes, the fact that we assumed no dissipation means that
 \begin{align}
 |t|^2 + |r|^2 &= 1 \label{eq:en_cons_1}\\
 |t'|^2 + |r'|^2 &= 1 \label{eq:en_cons_2}
 \end{align}
-Let's plug \ref{eq:r_prime_0} and \ref{eq:t_prime_0} to \ref{eq:en_cons_2}. After some algebra we arrive to 
-\begin{align}
-    \frac{1}{|t|^2} (|1-r^2|^2-(1-|r|^2)^2) &= 0
-\end{align}
-Since $|r| \le 1$, ($r = |r| e^{i \varphi_r}$) it should mean that 
-\begin{align}
-    |1-r^2| &= 1-|r|^2 = \sqrt{1-2 |r|^2 \cos (2 \varphi_r) + |r|^4} \label{eq:1-r}
-\end{align}
-Equation \ref{eq:1-r} is satisfied $\forall ~|r| \le 1$ only if $\varphi_r = 0$ or $\pi$. That means that $r,r' \in \mathbb{R}$. Then ($t = |t| e^{i \varphi_t}$)
-\begin{align}
-    t' &= \frac{|t|^2}{t} = |t| e^{-i \varphi_t} = t^*
-\end{align}
+% Let's plug \ref{eq:r_prime_0} and \ref{eq:t_prime_0} to \ref{eq:en_cons_2}. After some algebra we arrive to
+% \begin{align}
+%     \frac{1}{|t|^2} (|1-r^2|^2-(1-|r|^2)^2) &= 0
+% \end{align}
+% Since $|r| \le 1$, ($r = |r| e^{i \varphi_r}$) it should mean that
+% \begin{align}
+%     |1-r^2| &= 1-|r|^2 = \sqrt{1-2 |r|^2 \cos (2 \varphi_r) + |r|^4} \label{eq:1-r}
+% \end{align}
+% Equation \ref{eq:1-r} is satisfied $\forall ~|r| \le 1$ only if $\varphi_r = 0$ or $\pi$. That means that $r,r' \in \mathbb{R}$. Then ($t = |t| e^{i \varphi_t}$)
+% \begin{align}
+%     t' &= \frac{|t|^2}{t} = |t| e^{-i \varphi_t} = t^*
+% \end{align}
 So finally we have
 \begin{align}
-    r' &= -r , ~~~~r,r' \in \mathbb{R} \label{eq:r_prime}\\
-    t' &= t^*, ~~~~t,t' \in \mathbb{C} \label{eq:t_prime}
+    r' &= -r^* \frac{t}{t^*} , ~~~~r,r' \in \mathbb{C} \label{eq:r_prime}\\
+    t' &= t, ~~~~t,t' \in \mathbb{C} \label{eq:t_prime}
 \end{align}
 
 
@@ -166,7 +166,7 @@ So finally we have
 
 \subsection{Reflected, transmitted and intracavity fields and intensities}
 
-Let us start calculating the reflected, transmitted and intracavity fields. Figure \ref{fig:cavity} depicts the schematic of the electromagnetic wave traveling inside the optical cavity. We assume that the mirrors $1$ and $2$ have corresponding amplitude transmission and reflection coefficients $r_1$, $t_1$ and $r_2$, $t_2$. The intracavity medium is lossless, however there is a loss of amplitude due to scattering at the mirror surfaces: $t_a$ at Mirror $1$ and $t_b$ at Mirror $2$ ($t = t_a t_b$). This model is the closest approximation of a two-mirror cavity inside ultra-high vacuum environment.
+Let us start calculating the reflected, transmitted and intracavity fields. Figure \ref{fig:cavity} depicts the schematic of the electromagnetic wave traveling inside the optical cavity. We assume that the mirrors $1$ and $2$ have corresponding amplitude transmission and reflection coefficients $r_1$, $t_1$ and $r_2$, $t_2$, with $r_1$ and $r_2$ defined for incidence from inside the cavity. The intracavity medium is lossless, however there is a loss of amplitude due to scattering at the mirror surfaces: $t_a$ at Mirror $1$ and $t_b$ at Mirror $2$ ($t = t_a t_b$). This model is the closest approximation of a two-mirror cavity inside ultra-high vacuum environment.
 
 
 \begin{figure}[H]
@@ -219,17 +219,17 @@ Let us start calculating the reflected, transmitted and intracavity fields. Figu
         \draw[-Latex,thick] (\xL-0.18,\yBotB) -- (\xL-1.4,\yBotB); %fourth reflection
 
         \node[above] at (-1.7,\yTop) {$E_0$};
-        \node[left] at (-0.9,\yTop+0.9) {$- E_0 r_1$};
-        \node[above] at (5.0,\yTop) {$E_0 t^*_1 t_a e^{-ikx}$};
-        \node[above] at (5.0,\yMid) {$E_0 t^*_1 t_a t_b r_2 t_b e^{-ikx} e^{-ikL}$};
-        \node[above] at (5.0,\yBot) {$E_0 t^*_1 t_a t_b r_2 t_b t_a r_1 t_a e^{-ikx} e^{-2ikL}$};
-        \node[above] at (5.0,\yBotB) {$E_0 t^*_1 t_a t_b r_2 t_b t_a r_1 t_a t_b r_2 t_b e^{-ikx} e^{-3ikL}$};
+        \node[left] at (-0.9,\yTop+0.9) {$- E_0 r_1^* \frac{t_1}{t_1^*}$};
+        \node[above] at (5.0,\yTop) {$E_0 t_1 t_a e^{-ikx}$};
+        \node[above] at (5.0,\yMid) {$E_0 t_1 t_a t_b^2 r_2 e^{-ik(2L-x)}$};
+        \node[above] at (5.0,\yBot) {$E_0 t_1 t_a t^2 r_1 r_2 e^{-ik(2L+x)}$};
+        \node[above] at (5.0,\yBotB) {$E_0 t_1 t_a t_b^2 t^2 r_1 r_2^2 e^{-ik(4L-x)}$};
 
-        \node[above] at (11.5,\yTop) {$E_0 t^*_1 t t_2 e^{-ikL}$};
-        \node[above] at (12.0,\yBot) {$E_0 t^*_1 t^3 r_1 r_2 t_2 e^{-3ikL}$};
+        \node[above] at (11.5,\yTop) {$E_0 t_1 t t_2 e^{-ikL}$};
+        \node[above] at (12.0,\yBot) {$E_0 t_1 t^3 r_1 r_2 t_2 e^{-3ikL}$};
 
-        \node[above] at (-2.0,\yMid) {$E_0 t^*_1 t^2 r_2 t_1 e^{-2ikL}$};
-        \node[above] at (-2.0,\yBotB) {$E_0 t^*_1 t^4 r_1^2 r_2^2 t_1 e^{-4ikL}$};
+        \node[above] at (-2.0,\yMid) {$E_0 t_1^2 t^2 r_2 e^{-2ikL}$};
+        \node[above] at (-2.0,\yBotB) {$E_0 t_1^2 t^4 r_1 r_2^2 e^{-4ikL}$};
 
 
         % reflection loops
@@ -250,92 +250,101 @@ Let us start calculating the reflected, transmitted and intracavity fields. Figu
 \subsubsection{Reflected field and intensity}
 If the incident amplitude of the field is $E_0$, by summing all the paths that contribute to the reflected field and using \ref{eq:r_prime}, \ref{eq:t_prime} we arrive to the following series (we relabel $t = t_a t_b$)
 \begin{align*}
-    E_r &= E_0 ( -r_1 + t^*_1 t r_2 t t_1 e^{-2ikL} + t^*_1 t r_2 t r_1 t r_2 t t_1 e^{-4ikL} + ...) = \\
-    &= E_0 ( -r_1 + |t_1|^2 t^2 r_2 e^{-2ikL} (1 + t^2 r_1 r_2 e^{-2ikL} + (t^2 r_1 r_2 e^{-2ikL})^2 + ...)) = \\
-    &= E_0 (-r_1 + \frac{|t_1|^2 t^2 r_2 e^{-2ikL}}{1 - t^2 r_1 r_2 e^{-2ikL}}) =  E_0 \frac{t^2 r_2 e^{-2ikL} - r_1}{1 - t^2 r_1 r_2 e^{-2ikL}}
+    E_r &= E_0 \left(-r_1^*\frac{t_1}{t_1^*} + t_1 t r_2 t t_1 e^{-2ikL}
+        + t_1 t r_2 t r_1 t r_2 t t_1 e^{-4ikL} + \cdots \right) \\
+    &= E_0 \left(-r_1^*\frac{t_1}{t_1^*}
+        + t_1^2 t^2 r_2 e^{-2ikL} \bigl(1 + t^2 r_1 r_2 e^{-2ikL} + (t^2 r_1 r_2 e^{-2ikL})^2 + \cdots\bigr)\right) \\
+    &= E_0 \left(-r_1^*\frac{t_1}{t_1^*}
+        + \frac{t_1^2 t^2 r_2 e^{-2ikL}}{1 - t^2 r_1 r_2 e^{-2ikL}}\right)
+    = E_0 \frac{t_1}{t_1^*}\frac{t^2 r_2 e^{-2ikL} - r_1^*}{1 - t^2 r_1 r_2 e^{-2ikL}}.
 \end{align*}
 We obtain an expression for the reflected field:
 \begin{align}
-    E_r = E_0\frac{t^2 r_2 e^{-2ikL} - r_1}{1 - t^2 r_1 r_2 e^{-2ikL}} \label{eq:E_r}
+    E_r = E_0 \frac{t_1}{t_1^*} \frac{t^2 r_2 e^{-2ikL} - r_1^*}{1 - t^2 r_1 r_2 e^{-2ikL}} \label{eq:E_r}
 \end{align}
 Let's remember that
 \begin{align}
     FSR &= \frac{c}{2L} \\
     kL = \frac{2 \pi L f}{c} &= \frac{\pi f}{FSR} = \pi \tilde{f}
 \end{align}
-where $\tilde{f} = \frac{f}{FSR}$ is a normalized frequency. After some algebra we get an expression for reflected intensity:
+where $\tilde{f} = \frac{f}{FSR}$ is a normalized frequency. We take the coefficients to be constant over the frequency range considered. After some algebra we get an expression for reflected intensity:
 \begin{align}
-    I_r &= I_0 \frac{(r_1 - t^2 r_2)^2 + 4t^2 r_1 r_2 \sin^2 (\pi \tilde{f})}{(1-t^2 r_1 r_2)^2 + 4 t^2 r_1 r_2 \sin^2 (\pi \tilde{f})}
+    I_r &= I_0 \frac{(|r_1| - |t|^2|r_2|)^2 + 4|t|^2 |r_1 r_2|
+        \sin^2\!\left(\pi\tilde{f}-\tfrac12\arg(t^2 r_1 r_2)\right)}
+        {(1-|t|^2|r_1 r_2|)^2 + 4|t|^2 |r_1 r_2| \sin^2\!\left(\pi\tilde{f} - \tfrac12 \arg(t^2 r_1 r_2)\right)}.
 \end{align}
-The minimum reflected intensity is obtained on resonance (when $\tilde{f} \in \mathbb{N}$):
+The minimum reflected intensity is obtained on resonance (when $\tilde{f} = m + \frac{\arg(t^2 r_1 r_2)}{2\pi},\ m\in\mathbb{Z}$):
 \begin{align}
-    I_r^{res} &= I_0 \frac{(r_1 - t^2 r_2)^2}{(1 - t^2 r_1 r_2)^2}
+    I_r^{res} &= I_0 \frac{(|r_1| - |t|^2|r_2|)^2}{(1-|t|^2|r_1 r_2|)^2}.
 \end{align}
 
 \subsubsection{Transmitted field and intensity}
 If the incident amplitude of the field is $E_0$, by summing all the paths that contribute to the transmitted field and using \ref{eq:r_prime}, \ref{eq:t_prime} we arrive to the following series (we relabel $t = t_a t_b$)
 \begin{align*}
-    E_t &= E_0 ( t_1^* t t_2 e^{-ikL} + t^*_1 t r_2 t r_1 t t_2 e^{-3ikL} + ...) = \\
-    &= E_0 t_1^* t t_2 e^{-ikL} ( 1 + t^2 r_1 r_2 e^{-2ikL} + (t^2 r_1 r_2 e^{-2ikL})^2 + ... ) = \\
-    &= E_0 \frac{t_1^* t t_2 e^{-ikL}}{1 - t^2 r_1 r_2 e^{-2ikL}}
+    E_t &= E_0 ( t_1 t t_2 e^{-ikL} + t_1 t r_2 t r_1 t t_2 e^{-3ikL} + ...) = \\
+    &= E_0 t_1 t t_2 e^{-ikL} ( 1 + t^2 r_1 r_2 e^{-2ikL} + (t^2 r_1 r_2 e^{-2ikL})^2 + ... ) = \\
+    &= E_0 \frac{t_1 t t_2 e^{-ikL}}{1 - t^2 r_1 r_2 e^{-2ikL}}
 \end{align*}
 We obtain an expression for the transmitted field:
 \begin{align}
-    E_t = E_0 \frac{t_1^* t t_2 e^{-ikL}}{1 - t^2 r_1 r_2 e^{-2ikL}} \label{eq:E_t}
+    E_t = E_0 \frac{t_1 t t_2 e^{-ikL}}{1 - t^2 r_1 r_2 e^{-2ikL}} \label{eq:E_t}
 \end{align}
 After some algebra we get an expression for transmitted intensity ($\tilde{f} = f/FSR$):
 \begin{align}
-    I_t &= I_0 \frac{|t_1|^2 |t_2|^2 t^2}{(1-t^2 r_1 r_2)^2 + 4 t^2 r_1 r_2 \sin^2 (\pi \tilde{f})}
+    I_t &= I_0 \frac{|t_1|^2 |t_2|^2 |t|^2}{(1-|t|^2|r_1 r_2|)^2 + 4|t|^2 |r_1 r_2| \sin^2\!\left(\pi\tilde{f} - \tfrac12 \arg(t^2 r_1 r_2)\right)}.
 \end{align}
-The maximum transmitted intensity is obtained on resonance (when $\tilde{f} \in \mathbb{N}$):
+The maximum transmitted intensity is obtained on resonance (when $\tilde{f} = m + \frac{\arg(t^2 r_1 r_2)}{2\pi},\ m\in\mathbb{Z}$):
 \begin{align}
-    I_t^{res} &= I_0 \frac{|t_1|^2 |t_2|^2 t^2}{(1 - t^2 r_1 r_2)^2}
+    I_t^{res} &= I_0 \frac{|t_1|^2 |t_2|^2 |t|^2}{(1-|t|^2|r_1 r_2|)^2}.
 \end{align}
 
 \subsubsection{Intracavity field and intensity}
 We need to calculate fields propagating in the direction of incident light ($E_c^+(x)$), in the opposite direction ($E_c^-(x)$) and full intracavity field ($E_c(x)$). The process of calculation is very similar to the reflected and transmitted fields calculations, but this time we have to take care of at which point in the cavity the field is being calculated. Let's pick a point at a distance $x$ from the first mirror and calculate forward and backward fields there. For the forward field:
 \begin{align*}
-    E_c^+(x) &= E_0 (t_1^* t_a e^{-ikx} + t_1^* t_a t_b r_2 t_b t_a r_1 t_a e^{-ikx} e^{-2ikL} + ...) = \\
-    &= E_0 t_1^* t_a e^{-ikx} (1 + t^2 r_1 r_2 e^{-2ikL} + (t^2 r_1 r_2 e^{-2ikL})^2 + ...) = \\
-    &= E_0 \frac{t_1^* t_a e^{-ikx}}{1-t^2 r_1 r_2 e^{-2ikL}}
+    E_c^+(x) &= E_0 (t_1 t_a e^{-ikx} + t_1 t_a t_b r_2 t_b t_a r_1 t_a e^{-ikx} e^{-2ikL} + ...) = \\
+    &= E_0 t_1 t_a e^{-ikx} (1 + t^2 r_1 r_2 e^{-2ikL} + (t^2 r_1 r_2 e^{-2ikL})^2 + ...) = \\
+    &= E_0 \frac{t_1 t_a e^{-ikx}}{1-t^2 r_1 r_2 e^{-2ikL}}
 \end{align*}
 We obtain:
 \begin{align}
-    E_c^+(x) = E_0 \frac{t_1^* t_a e^{-ikx}}{1-t^2 r_1 r_2 e^{-2ikL}} \label{eq:E_c_f}
+    E_c^+(x) = E_0 \frac{t_1 t_a e^{-ikx}}{1-t^2 r_1 r_2 e^{-2ikL}} \label{eq:E_c_f}
 \end{align}
 The forward propagating intensity is:
 \begin{align}
-    I_c^+ &= I_0 \frac{|t_1|^2 t_a^2}{(1-t^2 r_1 r_2)^2 + 4 t^2 r_1 r_2 \sin^2 (\pi \tilde{f})}
+    I_c^+ &= I_0 \frac{|t_1|^2 |t_a|^2}{(1-|t|^2|r_1 r_2|)^2 + 4|t|^2 |r_1 r_2| \sin^2\!\left(\pi\tilde{f} - \tfrac12 \arg(t^2 r_1 r_2)\right)}.
 \end{align}
 For the backward field:
 \begin{align*}
-    E_c^-(x) &= E_0 (t_1^* t_a t_b r_2 t_b e^{-ik(2L-x)} + t_1^* t_a t_b r_2 t_b t_a r_1 t_a t_b r_2 t_b e^{-ik(4L-x)} + ...) = \\
-    &= E_0 t_1^* t r_2 t_b e^{-ik(2L-x)} (1 + t^2 r_1 r_2 e^{-2ikL} + (t^2 r_1 r_2 e^{-2ikL})^2 + ...) = \\
-    &= E_0 \frac{t_1^* t r_2 t_b e^{-ik(2L-x)}}{1-t^2 r_1 r_2 e^{-2ikL}}
+    E_c^-(x) &= E_0 \bigl(t_1 t_a t_b r_2 t_b e^{-ik(2L-x)} \\
+    &\qquad {}+ t_1 t_a t_b r_2 t_b t_a r_1 t_a t_b r_2 t_b e^{-ik(4L-x)} + \cdots\bigr) \\
+    &= E_0 t_1 t r_2 t_b e^{-ik(2L-x)} \bigl(1 + t^2 r_1 r_2 e^{-2ikL} + (t^2 r_1 r_2 e^{-2ikL})^2 + \cdots\bigr) \\
+    &= E_0 \frac{t_1 t r_2 t_b e^{-ik(2L-x)}}{1-t^2 r_1 r_2 e^{-2ikL}}
 \end{align*}
-It's here that we have to acknowledge that the amplitude reflection coefficients are actually negative, because upon reflection from a medium with higher refractive index the light undergoes a $\pi$ phase shift. So if we take this into account we obtain:
+Taking the reflection phase at Mirror $2$ into account through $r_2$, we obtain:
 \begin{align}
-    E_c^-(x) = E_0 \frac{-t_1^* t |r_2| t_b e^{-ik(2L-x)}}{1-t^2 r_1 r_2 e^{-2ikL}}
+    E_c^-(x) = E_0 \frac{t_1 t t_b r_2 e^{-ik(2L-x)}}{1 - t^2 r_1 r_2 e^{-2ikL}}.
 \end{align}
 Full intracavity field:
 \begin{align*}
-  E_c(x) = E_c^+(x) + E_c^-(x) = E_0 \frac{t_1^* t_a e^{-ikx} - t_1^* t |r_2| t_b e^{-ik(2L-x)}}{1-t^2 r_1 r_2 e^{-2ikL}}
+  E_c(x) = E_c^+(x) + E_c^-(x) = E_0 \frac{t_1 t_a e^{-ikx} + t_1 t t_b r_2 e^{-ik(2L-x)}}{1-t^2 r_1 r_2 e^{-2ikL}}
 \end{align*}
 We obtain:
 \begin{align}
-    E_c(x) = E_0  \frac{t_1^* (t_a e^{ik(L-x)} - t t_b |r_2| e^{-ik(L-x)})e^{-ikL}}{1-t^2 r_1 r_2 e^{-2ikL}}
+    E_c(x) = E_0  \frac{t_1 (t_a e^{ik(L-x)} + t t_b r_2 e^{-ik(L-x)})e^{-ikL}}{1-t^2 r_1 r_2 e^{-2ikL}}
 \end{align}
 After some algebra we get an expression for intracavity intensity ($\tilde{f} = f / FSR$, $\tilde{x} = 2 x / \lambda$):
 \begin{align}
-    I_c(\tilde{x}) &= I_0 \frac{|t_1|^2((t_a + t t_b |r_2|)^2 - 4 t^2 |r_2| \cos^2 (\pi (\tilde{x} -  \tilde{f})))}{(1-t^2 r_1 r_2)^2 + 4 t^2 r_1 r_2 \sin^2 (\pi \tilde{f})}
+    I_c(\tilde{x}) &= I_0 \frac{|t_1t_a|^2 \Bigl[(1+|t_b|^2|r_2|)^2
+        - 4|t_b|^2|r_2|\sin^2\!\left(\pi(\tilde{f}-\tilde{x})-\tfrac12\arg(t_b^2 r_2)\right)\Bigr]}
+        {(1-|t|^2|r_1 r_2|)^2 + 4|t|^2 |r_1 r_2| \sin^2\!\left(\pi\tilde{f} - \tfrac12 \arg(t^2 r_1 r_2)\right)}.
 \end{align}
-The maximum internal intensity is obtained on resonance (when $\tilde{x} = m+1/2, ~~ \tilde{f}, m \in \mathbb{N}$):
+The maximum internal intensity is obtained on resonance at the antinodes (when $\tilde{f}-\tilde{x} = n + \frac{\arg(t_b^2 r_2)}{2\pi}$, $n\in\mathbb{Z}$). If $t_b^2 r_2=0$, we omit the spatial phase term and the intensity is uniform along the cavity axis.
 \begin{align}
-    I_c^{{res, max}} &= I_0 \frac{|t_1|^2 (t_a + t t_b |r_2|)^2}{(1 - t^2 r_1 r_2)^2} \approx I_0 \frac{4 |t_1|^2}{(1 - t^2 r_1 r_2)^2}
+    I_c^{{res, max}} &= I_0 \frac{|t_1t_a|^2 (1+|t_b|^2|r_2|)^2}{(1-|t|^2|r_1 r_2|)^2} \approx I_0 \frac{4 |t_1|^2}{(1-|t|^2|r_1 r_2|)^2}.
 \end{align}
 The propagating internal intensity on resonance:
 \begin{align}
-        I_c^{{res, +}} &= I_0 \frac{|t_1|^2 t_a^2}{(1 - t^2 r_1 r_2)^2} \approx I_0 \frac{|t_1|^2}{(1 - t^2 r_1 r_2)^2}
+        I_c^{{res, +}} &= I_0 \frac{|t_1t_a|^2}{(1-|t|^2|r_1 r_2|)^2} \approx I_0 \frac{|t_1|^2}{(1-|t|^2|r_1 r_2|)^2}.
 \end{align}
 
 \subsection{Measuring cavity parameters}
@@ -343,25 +352,25 @@ Parameter of the cavity, characterizing the "goodness" of the cavity is called $
 \begin{align}
     \mathcal{F} &\coloneqq \frac{FSR}{\gamma}
 \end{align}
-where $\gamma$ is full-width at half-maximum (FWHM) of transmitted or internal intensities. 
-If we now equate 
+where $\gamma$ is full-width at half-maximum (FWHM) of transmitted or forward intracavity intensity.
+If we now equate
 \begin{align}
-    I_t(\tilde{f}_{1/2}) &= \frac{I_t^{res}}{2} 
+    I_t(\tilde{f}_{\mathrm{res}}\pm\tilde{f}_{1/2}) &= \frac{I_t^{res}}{2}
 \end{align}
-After some algebra and series expansions (since $1-t^2 r_1 r_2 \ll 1$) we get:
-\begin{align}
-    \tilde{f}_{1/2} &= \frac{1-t^2 r_1 r_2}{2 \pi} = \frac{\gamma}{2 FSR}\\
-    \mathcal{F} &= \frac{\pi}{1-t^2 r_1 r_2}
-\end{align}
+After some algebra and series expansions (since $1-|t|^2|r_1 r_2| \ll 1$) we get:
+\begin{gather}
+    \tilde{f}_{1/2} = \frac{\gamma}{2 FSR} \approx \frac{1-|t|^2|r_1 r_2|}{2\pi}, \\
+    \mathcal{F} \approx \frac{\pi}{1-|t|^2|r_1 r_2|}.
+\end{gather}
 Finesse is also related to the intensity enhancement inside of the cavity:
 \begin{align}
-    \frac{I_c^{res}}{I_0} &= 4 \frac{1-r_1^2}{(1-t^2 r_1 r_2)^2} \label{eq:enh}
+    \frac{I_c^{res,max}}{I_0} &\approx 4 \frac{1-|r_1|^2}{(1-|t|^2|r_1 r_2|)^2} \label{eq:enh}
 \end{align}
-In a lossless and symmetric ($r_1 = r_2,~t=1$) case it simply yields:
+In a lossless and symmetric ($|r_1|=|r_2|,\ |t_a|=|t_b|=1$) case it simply yields:
 \begin{align}
-    \frac{I_c^{res}}{I_0} &= \frac{4 \mathcal{F}}{\pi} \label{eq:enh_ideal}
+    \frac{I_c^{res,max}}{I_0}  \approx \frac{4 \mathcal{F}}{\pi} \label{eq:enh_ideal}
 \end{align}
-Please take into account that "lossless and symmetric ($r_1 = r_2,~t=1$) case" is never actually achievable in real life, and the results \ref{eq:enh_ideal} for ideal case and \ref{eq:enh} for a real case vary \textbf{significantly}, sometimes \textbf{by several orders of magnitude}.
+Please take into account that "lossless and symmetric ($|r_1|=|r_2|,\ |t_a|=|t_b|=1$) case" is never actually achievable in real life, and the results \ref{eq:enh_ideal} for ideal case and \ref{eq:enh} for a real case vary \textbf{significantly}, sometimes \textbf{by several orders of magnitude}.
 
 If one represents $|t|, |r_1|, |r_2|$ as follows:
 \begin{align}
@@ -369,31 +378,31 @@ If one represents $|t|, |r_1|, |r_2|$ as follows:
     |r_2|^2 &= 1 - T_2  , ~ T_2 \ll 1\\
     |t|^4 &= 1 - A_L , ~ A_L \ll 1
 \end{align}
-it becomes possible to make series expansions of all the quantities derived above:
+it becomes possible to make series expansions of all the quantities derived above (with $R_c=I_r^{res}/I_0$ and $T_c=I_t^{res}/I_0$):
 
 \begin{gather}
-    \frac{I_c^{res}}{I_0} = \frac{16 T_1}{(A_L + T_1 + T_2)^2} \\
-    \frac{I_c^{res, +}}{I_0} = \frac{4 T_1}{(A_L + T_1 + T_2)^2} \\
-    \mathcal{F} = \frac{2 \pi}{A_L + T_1 + T_2} \\
-    R_c = \left( \frac{A_L - T_1 + T_2}{A_L + T_1 + T_2} \right)^2 \\
-    T_c = \frac{4 T_1 T_2}{(A_L + T_1 + T_2)^2}
+    \frac{I_c^{res,max}}{I_0} \approx \frac{16 T_1}{(A_L + T_1 + T_2)^2} \\
+    \frac{I_c^{res, +}}{I_0} \approx \frac{4 T_1}{(A_L + T_1 + T_2)^2} \\
+    \mathcal{F} \approx \frac{2 \pi}{A_L + T_1 + T_2} \\
+    R_c \approx \left( \frac{A_L - T_1 + T_2}{A_L + T_1 + T_2} \right)^2 \\
+    T_c \approx \frac{4 T_1 T_2}{(A_L + T_1 + T_2)^2}
 \end{gather}
 After some algebra it turns out that if one experimentally measures finesse, reflected intensity on resonance and transmitted intensity on resonance, intracavity intensity, mirror parameters and cavity losses can be derived from these three parameters with simple expressions:
 \begin{gather}
-    \frac{I_c^{res}}{I_0} = \frac{4 \mathcal{F}}{\pi} (1 \pm \sqrt{R_c}) \\
-    \frac{I_c^{res, +}}{I_0} = \frac{\mathcal{F}}{\pi} (1 \pm \sqrt{R_c}) \\
-    T_1 = \pi \frac{1 \pm \sqrt{R_c}}{\mathcal{F}} \\
-    T_2 = \pi \frac{T_c}{\mathcal{F} (1 \pm \sqrt{R_c})} \\
+    \frac{I_c^{res,max}}{I_0} \approx \frac{4 \mathcal{F}}{\pi} (1 \pm \sqrt{R_c}) \\
+    \frac{I_c^{res, +}}{I_0} \approx \frac{\mathcal{F}}{\pi} (1 \pm \sqrt{R_c}) \\
+    T_1 \approx \pi \frac{1 \pm \sqrt{R_c}}{\mathcal{F}} \\
+    T_2 \approx \pi \frac{T_c}{\mathcal{F} (1 \pm \sqrt{R_c})} \\
     % A_{loss} &= 1 - T_a T_b = \pi \frac{1-R_c-T_c}{2 \mathcal{F} (1 - \sqrt{R_c})}
-    A_{L} = 1 - (T_a T_b)^2 = \pi \frac{1-R_c-T_c}{\mathcal{F} (1 \pm \sqrt{R_c})}
+    A_{L} = 1 - |t|^4 \approx \pi \frac{1-R_c-T_c}{\mathcal{F} (1 \pm \sqrt{R_c})}
 \end{gather}
-$A_{L}$ here is a round-trip loss coefficient (without mirror leakage). In these expressions the plus sign is taken if $T_1 > A_L + T_2$ (or equivalently $T_1 > \pi/\mathcal{F}$), and the minus sign is taken otherwise. If we want to calculate the overall steady-state loss coefficient its given by a trivial expression (which is consistent with the equations above):
+$A_{L}$ here is a round-trip loss coefficient (without mirror leakage). In these expressions the plus sign is taken if $T_1 > A_L + T_2$ to leading order, and the minus sign is taken if $T_1 < A_L + T_2$. The branches coincide at critical coupling, and both branches can be consistent with the same measurements. If we want to calculate the overall steady-state loss coefficient its given by a trivial expression (which is consistent with the equations above):
 \begin{align}
-    A_c &= A_{L} \frac{I_c^{res, +}}{I_0} = 1 - R_c - T_c
+    A_c &= 1 - R_c - T_c \approx A_{L} \frac{I_c^{res, +}}{I_0}.
 \end{align}
 
 
-Now we can notice a peculiar result: the intracavity power and reflected power change if we swap $T_1$ and $T_2$ (if we couple the light from the other side of the same resonator), but the transmitted power and finesse is invariant. 
+Now we can notice a peculiar result: the intracavity power can change if we couple the light from the other side of the same resonator, and the reflected power can change in a cavity with internal loss. The transmitted power and finesse are invariant.
 
 \subsection{Mode matching}
 Usually, depending on the alignment of the input beam with respect to the cavity axis, the beam waist and wavefront matching, and the quality of the optical components, only a fraction of the incident light couples into the desired cavity mode (usually the fundamental $\text{TEM}_{00}$ mode). This fraction is referred to as the mode-matching efficiency:

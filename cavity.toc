@@ -1,6 +1,6 @@
 \contentsline {section}{\numberline {1}Standing wave optical cavity in vacuum}{2}{section.1}%
 \contentsline {subsection}{\numberline {1.1}Reflection and transmission at an interface}{2}{subsection.1.1}%
-\contentsline {subsection}{\numberline {1.2}Reflected, transmitted and intracavity fields and intensities}{3}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.2}Reflected, transmitted and intracavity fields and intensities}{2}{subsection.1.2}%
 \contentsline {subsubsection}{\numberline {1.2.1}Reflected field and intensity}{3}{subsubsection.1.2.1}%
 \contentsline {subsubsection}{\numberline {1.2.2}Transmitted field and intensity}{4}{subsubsection.1.2.2}%
 \contentsline {subsubsection}{\numberline {1.2.3}Intracavity field and intensity}{4}{subsubsection.1.2.3}%
